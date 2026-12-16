@@ -22,11 +22,12 @@ Proyecto-CODIM/
 ├── frontend/                           # Aplicación Web (Next.js 15 + React 19)
 │   ├── public/
 │   │   ├── .nojekyll                   # Permite servir _next/ en GitHub Pages
-│   │   └── favicon.svg                 # Ícono SVG de marca CODIM
+│   │   ├── favicon.svg                 # Ícono SVG de marca CODIM
+│   │   └── images/                     # Fotografía editorial comunitaria
 │   ├── app/
 │   │   ├── layout.js                   # Layout base, metadatos SEO y tipografía
-│   │   ├── globals.css                 # Sistema de diseño morado, amarillo, lavanda y crema
-│   │   ├── page.js                     # Sitio público responsive y formulario comunitario
+│   │   ├── globals.css                 # Sistema de diseño institucional y comunitario
+│   │   ├── page.js                     # Portal público, cursos, calculadora y formulario
 │   │   └── admin/
 │   │       └── page.js                 # Panel administrativo protegido por token
 │   ├── next.config.mjs                 # Exportación estática y basePath para GitHub Pages
@@ -41,11 +42,13 @@ Proyecto-CODIM/
 
 ## 🚀 Funcionalidades Principales
 
-1. **Sitio público responsive en español:**
-   - Secciones claras: **Inicio**, **Quiénes somos**, **Comunidades (Súmate a CODIM)**, **Nuestro programa** (4 etapas con acompañamiento de **un año**) y **Solicitud de jornada**.
+1. **Portal comunitario responsive (inspirado en UNICEF y Mi Barrio Financiero):**
+   - Hero fotográfico editorial, franja de impacto por públicos, **catálogo filtrable de cursos gratuitos**, sección **Quiénes somos**, **Nuestro programa** (4 etapas con acompañamiento de **un año**), **Súmate a CODIM** y **Preguntas frecuentes**.
    - Navegación desplegable en móvil, estados accesibles y soporte para `prefers-reduced-motion`.
-2. **Formulario de diagnóstico comunitario:**
-   - Recoge comuna, sector, organización convocante, rango de participantes, temas de interés y datos de contacto, sin pedir RUT ni datos bancarios.
+2. **Termómetro interactivo de presupuesto y carga financiera familiar:**
+   - Funciona 100% en el navegador (incluso en GitHub Pages), calcula carga financiera, saldo mensual y referencia 50/30/20 en CLP sin enviar datos personales a servidores.
+3. **Formulario de diagnóstico comunitario:**
+   - Recoge comuna, sector, organización convocante, rango de participantes, temas de interés y datos de contacto (sin pedir RUT ni datos bancarios), con resumen copiable en modo estático.
 3. **API FastAPI + SQLite:**
    - Validación con Pydantic, CORS configurable y almacenamiento persistente en `backend/codim.db`.
 4. **Panel administrativo (`/admin`):**
