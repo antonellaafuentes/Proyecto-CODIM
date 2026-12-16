@@ -65,12 +65,10 @@ export default function Admin() {
         </a>
         <a href={Boolean(process.env.NEXT_PUBLIC_BASE_PATH) ? `${process.env.NEXT_PUBLIC_BASE_PATH}/` : "/"}>← Volver a la web</a>
       </header>
-      <section className="admin-main">
+      <section className={!API ? "admin-main admin-main-centered" : "admin-main"}>
         {!API ? (
-          <div className="login-card">
-            <span className="eyebrow purple">GESTIÓN DE COMUNIDADES</span>
-            <h1>Panel administrativo</h1>
-            <p className="muted">El panel no está disponible en la versión estática de GitHub Pages. Para gestionar solicitudes, ejecuta el frontend y la API FastAPI en un entorno privado.</p>
+          <div className="login-card admin-unavailable-card">
+            <h1>El panel administrativo aún no está disponible</h1>
           </div>
         ) : <>
         <span className="eyebrow purple">GESTIÓN DE COMUNIDADES</span>
