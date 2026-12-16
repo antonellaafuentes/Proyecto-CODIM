@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -19,15 +19,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - name: Restore CODIM source
+      - name: Expand source into normal project folders
         run: |
           base64 -d codim-source.tar.gz.b64 > /tmp/codim-source.tar.gz
-          tar -xzf /tmp/codim-source.tar.gz
+          tar -xzf /tmp/codim-source.tar.gz --strip-components=1
+          rm codim-source.tar.gz.b64
+      - name: Commit normal source tree
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if ! git diff --cached --quiet; then
+            git commit -m "Organize CODIM source into frontend and backend folders"
+            git push origin HEAD:main
+          fi
       - name: Install dependencies
         working-directory: frontend
         run: npm install
