@@ -6,7 +6,7 @@ export const metadata = {
   title: "CODIM | Dándole la vuelta a las deudas",
   description: "Educación financiera comunitaria, cursos gratuitos y acompañamiento.",
   icons: {
-    icon: `${basePath}/favicon.svg`,
+    icon: `${basePath}/favicon.png`,
   },
 };
 

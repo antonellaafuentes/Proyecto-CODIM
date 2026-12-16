@@ -126,8 +126,87 @@ p {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: clamp(0.38rem, 0.7vw, 0.55rem);
   line-height: 1;
+  flex-shrink: 0;
+  min-height: 48px;
+}
+
+.brand-logo-icon {
+  display: block;
+  height: 48px;
+  width: auto;
+  aspect-ratio: 95 / 180;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: transparent;
+}
+
+.brand-logo-wordmark {
+  display: block;
+  height: 36px;
+  width: auto;
+  aspect-ratio: 565 / 160;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: transparent;
+  transform-origin: left center;
+}
+
+.brand-animated .brand-logo-icon {
+  will-change: transform, opacity;
+  animation: codimIconRise 680ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-animated .brand-logo-wordmark {
+  will-change: transform, opacity, clip-path;
+  animation: codimWordmarkGlide 780ms cubic-bezier(0.22, 1, 0.36, 1) 130ms both;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.brand-animated:hover .brand-logo-icon {
+  transform: translate3d(0, -2px, 0) scale(1.03);
+}
+
+.brand-animated:hover .brand-logo-wordmark {
+  transform: translate3d(2px, 0, 0);
+}
+
+.brand-footer .brand-logo-icon {
+  height: 42px;
+}
+
+.brand-footer .brand-logo-wordmark {
+  height: 32px;
+}
+
+@keyframes codimIconRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(-6px, 8px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes codimWordmarkGlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(-12px, 0, 0) scale(0.97);
+    clip-path: inset(0 100% 0 0);
+  }
+  75% {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    clip-path: none;
+  }
 }
 
 .brand-mark {
@@ -1693,6 +1772,33 @@ p {
   .request-item-top {
     flex-direction: column;
   }
+
+  .brand {
+    min-height: 40px;
+  }
+
+  .brand-logo-icon {
+    height: 40px;
+  }
+
+  .brand-logo-wordmark {
+    height: 30px;
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    min-height: 34px;
+    gap: 0.3rem;
+  }
+
+  .brand-logo-icon {
+    height: 34px;
+  }
+
+  .brand-logo-wordmark {
+    height: 25px;
+  }
 }
 
 /* ==========================================
@@ -1701,6 +1807,14 @@ p {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .brand-animated .brand-logo-icon,
+  .brand-animated .brand-logo-wordmark {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
   }
 
   *,

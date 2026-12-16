@@ -25,8 +25,10 @@ Proyecto-CODIM/
 ├── frontend/                               # Aplicación Web (Next.js 15 + React 19)
 │   ├── public/
 │   │   ├── .nojekyll                       # Permite servir _next/ correctamente en GitHub Pages
-│   │   ├── favicon.svg                     # Ícono SVG de marca CODIM
+│   │   ├── favicon.png                     # Ícono oficial de CODIM
 │   │   └── images/
+│   │       ├── logo-codim.png              # Isotipo CODIM con fondo transparente
+│   │       ├── letras-codim.png            # Logotipo tipográfico CÓDIM con fondo transparente
 │   │       ├── hero-workshop.jpg           # Taller comunitario de presupuesto familiar
 │   │       ├── family-budget.jpg           # Planificación financiera en el hogar
 │   │       ├── local-entrepreneur.jpg      # Acompañamiento a emprendimientos de barrio

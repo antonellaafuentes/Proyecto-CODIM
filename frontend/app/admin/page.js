@@ -43,7 +43,26 @@ export default function Admin() {
   return (
     <main className="admin-page">
       <header className="admin-header">
-        <a className="brand" href={Boolean(process.env.NEXT_PUBLIC_BASE_PATH) ? `${process.env.NEXT_PUBLIC_BASE_PATH}/` : "/"}><b>CODIM</b><small>PANEL DEL EQUIPO</small></a>
+        <a
+          className="brand brand-animated"
+          href={Boolean(process.env.NEXT_PUBLIC_BASE_PATH) ? `${process.env.NEXT_PUBLIC_BASE_PATH}/` : "/"}
+          aria-label="CODIM, volver a la web"
+        >
+          <img
+            className="brand-logo-icon"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/logo-codim.png`}
+            alt=""
+            width={95}
+            height={180}
+          />
+          <img
+            className="brand-logo-wordmark"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/letras-codim.png`}
+            alt="CODIM"
+            width={565}
+            height={160}
+          />
+        </a>
         <a href={Boolean(process.env.NEXT_PUBLIC_BASE_PATH) ? `${process.env.NEXT_PUBLIC_BASE_PATH}/` : "/"}>← Volver a la web</a>
       </header>
       <section className="admin-main">

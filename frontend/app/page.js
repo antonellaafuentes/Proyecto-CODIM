@@ -276,26 +276,29 @@ export default function Home() {
       {/* Header principal limpio sobre blanco */}
       <header className="header">
         <div className="container header-inner">
-          <a className="brand" href="#inicio" aria-label="CODIM, ir al inicio">
-            <span className="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 64 64" width="38" height="38">
-                <rect width="64" height="64" rx="16" fill="#4E347D" />
-                <path
-                  d="M36.8 21.5a12.8 12.8 0 1 0 0 21"
-                  fill="none"
-                  stroke="#FFF9ED"
-                  strokeWidth="6.5"
-                  strokeLinecap="round"
-                />
-                <circle cx="45.5" cy="41.5" r="5" fill="#F5D76E" />
-              </svg>
-            </span>
-            <span className="brand-text">
-              <b>
-                CODIM<span>.</span>
-              </b>
-              <small>DÁNDOLE LA VUELTA A LAS DEUDAS</small>
-            </span>
+          <a
+            className="brand brand-animated"
+            href="#inicio"
+            aria-label="CODIM, Dándole la vuelta a las deudas, ir al inicio"
+          >
+            <img
+              className="brand-logo-icon"
+              src={`${BASE_PATH}/images/logo-codim.png`}
+              alt=""
+              width={95}
+              height={180}
+              decoding="async"
+              fetchPriority="high"
+            />
+            <img
+              className="brand-logo-wordmark"
+              src={`${BASE_PATH}/images/letras-codim.png`}
+              alt="CODIM"
+              width={565}
+              height={160}
+              decoding="async"
+              fetchPriority="high"
+            />
           </a>
 
           <button
@@ -356,14 +359,11 @@ export default function Home() {
         <div className="container hero-editorial-inner">
           <div className="hero-editorial-copy">
             <span className="eyebrow">ONG DE EDUCACIÓN FINANCIERA COMUNITARIA</span>
-            <h1>
-              Educación financiera gratuita para que ninguna familia enfrente
-              sus deudas sola.
-            </h1>
+            <h1>La educación financiera comienza en tu comunidad.</h1>
             <p className="hero-lead">
-              Llevamos cursos prácticos, herramientas simples y{" "}
-              <strong>un año de acompañamiento en terreno</strong> a juntas de
-              vecinos, centros comunitarios y barrios de Chile.
+              Acercamos herramientas y conocimientos financieros a familias en
+              situación de vulnerabilidad socioeconómica, mediante talleres
+              gratuitos y acompañamiento.
             </p>
             <div className="hero-actions">
               <a className="button yellow-button" href="#solicitar">
@@ -1029,26 +1029,27 @@ export default function Home() {
       <footer className="footer">
         <div className="container footer-grid">
           <div className="footer-brand">
-            <a className="brand brand-light" href="#inicio">
-              <span className="brand-mark" aria-hidden="true">
-                <svg viewBox="0 0 64 64" width="36" height="36">
-                  <rect width="64" height="64" rx="16" fill="#4E347D" />
-                  <path
-                    d="M36.8 21.5a12.8 12.8 0 1 0 0 21"
-                    fill="none"
-                    stroke="#FFF9ED"
-                    strokeWidth="6.5"
-                    strokeLinecap="round"
-                  />
-                  <circle cx="45.5" cy="41.5" r="5" fill="#F5D76E" />
-                </svg>
-              </span>
-              <span className="brand-text">
-                <b>
-                  CODIM<span>.</span>
-                </b>
-                <small>DÁNDOLE LA VUELTA A LAS DEUDAS</small>
-              </span>
+            <a
+              className="brand brand-footer"
+              href="#inicio"
+              aria-label="CODIM, ir al inicio"
+            >
+              <img
+                className="brand-logo-icon"
+                src={`${BASE_PATH}/images/logo-codim.png`}
+                alt=""
+                width={95}
+                height={180}
+                loading="lazy"
+              />
+              <img
+                className="brand-logo-wordmark"
+                src={`${BASE_PATH}/images/letras-codim.png`}
+                alt="CODIM"
+                width={565}
+                height={160}
+                loading="lazy"
+              />
             </a>
             <p>
               Educación financiera comunitaria, cursos gratuitos y un año de
