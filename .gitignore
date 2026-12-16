@@ -1,0 +1,54 @@
+# ==========================================
+# Entorno y secretos
+# ==========================================
+.env
+.env.*
+!.env.example
+*.env
+*.pem
+*.key
+*.token
+
+# ==========================================
+# Backend (Python / FastAPI / SQLite)
+# ==========================================
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+backend/codim.db
+*.db
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# Frontend (Next.js / Node.js)
+# ==========================================
+frontend/node_modules/
+node_modules/
+frontend/.next/
+frontend/out/
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# ==========================================
+# Logs, editores y sistema operativo
+# ==========================================
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
