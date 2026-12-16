@@ -2,7 +2,7 @@
 
 > **Educación financiera comunitaria, cursos gratuitos y acompañamiento.**  
 > Plataforma web desarrollada en **Next.js 15 + React 19** (frontend) y **FastAPI + SQLite** (backend) para difundir el programa de CODIM, entregar herramientas prácticas de presupuesto familiar y gestionar solicitudes de jornadas comunitarias en Chile.  
-> Proyecto creado en el marco del Bootcamp *"The Builders Bootcamp"* por **HIVEYOUNG**.
+> Maqueta web desarrollada en el marco de *"The Builders Bootcamp"*.
 
 🌐 **Sitio publicado:** [https://antonellaafuentes.github.io/Proyecto-CODIM/](https://antonellaafuentes.github.io/Proyecto-CODIM/)  
 🔐 **Vista del panel administrativo (demo estática):** [https://antonellaafuentes.github.io/Proyecto-CODIM/admin/](https://antonellaafuentes.github.io/Proyecto-CODIM/admin/)
@@ -27,9 +27,9 @@ Proyecto-CODIM/
 │   │   ├── .nojekyll                       # Permite servir _next/ correctamente en GitHub Pages
 │   │   ├── favicon.png                     # Ícono oficial de CODIM
 │   │   └── images/
-│   │       ├── logo-codim.png              # Isotipo CODIM con fondo transparente
-│   │       ├── letras-codim.png            # Logotipo tipográfico CÓDIM con fondo transparente
-│   │       ├── hero-workshop.jpg           # Taller comunitario de presupuesto familiar
+│   │       ├── codim-intro.png             # Emblema animado de entrada de CODIM
+│   │       ├── codim-logo.png              # Logotipo estático oficial CÓDIM con fondo transparente
+│   │       ├── hero-workshop.jpg           # Taller comunitario con adolescentes y adultos
 │   │       ├── family-budget.jpg           # Planificación financiera en el hogar
 │   │       ├── local-entrepreneur.jpg      # Acompañamiento a emprendimientos de barrio
 │   │       └── community-circle.jpg        # Dirigentes vecinales y equipo en territorio

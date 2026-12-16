@@ -277,24 +277,25 @@ export default function Home() {
       <header className="header">
         <div className="container header-inner">
           <a
-            className="brand brand-animated"
+            className="brand brand-stage"
             href="#inicio"
             aria-label="CODIM, Dándole la vuelta a las deudas, ir al inicio"
           >
             <img
-              className="brand-logo-icon"
-              src={`${BASE_PATH}/images/logo-codim.png`}
+              className="brand-stage-intro"
+              src={`${BASE_PATH}/images/codim-intro.png`}
               alt=""
-              width={95}
+              aria-hidden="true"
+              width={218}
               height={180}
               decoding="async"
               fetchPriority="high"
             />
             <img
-              className="brand-logo-wordmark"
-              src={`${BASE_PATH}/images/letras-codim.png`}
+              className="brand-stage-static"
+              src={`${BASE_PATH}/images/codim-logo.png`}
               alt="CODIM"
-              width={565}
+              width={546}
               height={160}
               decoding="async"
               fetchPriority="high"
@@ -1030,23 +1031,15 @@ export default function Home() {
         <div className="container footer-grid">
           <div className="footer-brand">
             <a
-              className="brand brand-footer"
+              className="brand brand-footer-pill"
               href="#inicio"
               aria-label="CODIM, ir al inicio"
             >
               <img
-                className="brand-logo-icon"
-                src={`${BASE_PATH}/images/logo-codim.png`}
-                alt=""
-                width={95}
-                height={180}
-                loading="lazy"
-              />
-              <img
-                className="brand-logo-wordmark"
-                src={`${BASE_PATH}/images/letras-codim.png`}
+                className="brand-footer-logo"
+                src={`${BASE_PATH}/images/codim-logo.png`}
                 alt="CODIM"
-                width={565}
+                width={546}
                 height={160}
                 loading="lazy"
               />
@@ -1058,7 +1051,7 @@ export default function Home() {
             </p>
             <p className="footer-bootcamp">
               Maqueta web desarrollada en el marco de{" "}
-              <em>The Builders Bootcamp</em> por HIVEYOUNG.
+              <em>The Builders Bootcamp</em>
             </p>
           </div>
 

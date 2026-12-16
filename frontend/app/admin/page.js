@@ -44,22 +44,23 @@ export default function Admin() {
     <main className="admin-page">
       <header className="admin-header">
         <a
-          className="brand brand-animated"
+          className="brand brand-stage"
           href={Boolean(process.env.NEXT_PUBLIC_BASE_PATH) ? `${process.env.NEXT_PUBLIC_BASE_PATH}/` : "/"}
           aria-label="CODIM, volver a la web"
         >
           <img
-            className="brand-logo-icon"
-            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/logo-codim.png`}
+            className="brand-stage-intro"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/codim-intro.png`}
             alt=""
-            width={95}
+            aria-hidden="true"
+            width={218}
             height={180}
           />
           <img
-            className="brand-logo-wordmark"
-            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/letras-codim.png`}
+            className="brand-stage-static"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/images/codim-logo.png`}
             alt="CODIM"
-            width={565}
+            width={546}
             height={160}
           />
         </a>
