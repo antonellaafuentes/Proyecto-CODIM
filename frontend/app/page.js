@@ -29,8 +29,8 @@ const COURSES = [
     tag: "Familias y hogares",
     title: "Presupuesto familiar sin enredos",
     duration: "2 sesiones · Presencial gratuito",
-    image: "/images/family-budget.jpg",
-    imageAlt: "Familia chilena planificando su presupuesto en la mesa del hogar",
+    image: "/images/presupuesto-familiar.jpg",
+    imageAlt: "Familia joven con su bebé organizando el presupuesto del hogar en casa",
     topic: "Presupuesto familiar",
     summary:
       "Aprende a ordenar ingresos variables y gastos del mes con una plantilla simple que toda la familia puede usar desde el primer día.",
@@ -46,8 +46,8 @@ const COURSES = [
     tag: "Deudas y crédito",
     title: "Entendiendo cuotas, CAE y cómo salir del sobreendeudamiento",
     duration: "2 sesiones · Presencial gratuito",
-    image: "/images/hero-workshop.jpg",
-    imageAlt: "Vecinos participando en taller comunitario de educación financiera",
+    image: "/images/deudas-cae.jpg",
+    imageAlt: "Personas revisando cuotas, intereses y opciones de crédito en un computador",
     topic: "Manejo de deudas y créditos",
     summary:
       "Traducimos la letra chica de tarjetas, avances y repactaciones para tomar decisiones informadas y recuperar margen mensual.",
@@ -63,8 +63,8 @@ const COURSES = [
     tag: "Emprendimiento barrial",
     title: "Finanzas sanas para negocios de barrio",
     duration: "3 sesiones · Presencial gratuito",
-    image: "/images/local-entrepreneur.jpg",
-    imageAlt: "Emprendedora local revisando sus cuentas junto a una voluntaria de CODIM",
+    image: "/images/negocios-barrio.jpg",
+    imageAlt: "Dueña de almacén de barrio revisando indicadores financieros en su computador",
     topic: "Planificación de gastos del hogar",
     summary:
       "Herramientas concretas para separar la caja del negocio de los gastos del hogar, fijar precios justos y proyectar compras.",
@@ -80,8 +80,8 @@ const COURSES = [
     tag: "Personas mayores y jóvenes",
     title: "Ahorro protegido y prevención de estafas financieras",
     duration: "2 sesiones · Presencial gratuito",
-    image: "/images/community-circle.jpg",
-    imageAlt: "Dirigentes vecinales y voluntarios afuera de una sede comunitaria",
+    image: "/images/ahorro-estafas.jpg",
+    imageAlt: "Pareja de personas mayores recibiendo orientación sobre ahorro con una alcancía",
     topic: "Ahorro con ingresos limitados",
     summary:
       "Pensado para adultos mayores, jóvenes y dirigentes vecinales: cómo proteger pensiones, comparar comisiones y evitar fraudes digitales.",
@@ -631,8 +631,8 @@ export default function Home() {
         <div className="container mission-grid">
           <div className="mission-photo-wrap">
             <img
-              src={`${BASE_PATH}/images/community-circle.jpg`}
-              alt="Equipo de voluntarios y dirigentes comunitarios después de una jornada CODIM"
+              src={`${BASE_PATH}/images/trabajo-territorio.jpg`}
+              alt="Reunión comunitaria en una junta de vecinos durante una jornada en territorio"
               loading="lazy"
             />
             <div className="mission-caption">

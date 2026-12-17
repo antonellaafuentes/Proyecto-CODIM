@@ -30,9 +30,11 @@ Proyecto-CODIM/
 │   │       ├── codim-intro.png             # Emblema animado de entrada de CODIM
 │   │       ├── codim-logo.png              # Logotipo estático oficial CÓDIM con fondo transparente
 │   │       ├── hero-workshop.jpg           # Taller comunitario con adolescentes y adultos
-│   │       ├── family-budget.jpg           # Planificación financiera en el hogar
-│   │       ├── local-entrepreneur.jpg      # Acompañamiento a emprendimientos de barrio
-│   │       └── community-circle.jpg        # Dirigentes vecinales y equipo en territorio
+│   │       ├── presupuesto-familiar.jpg    # Presupuesto familiar sin enredos
+│   │       ├── deudas-cae.jpg              # Entendiendo cuotas, CAE y sobreendeudamiento
+│   │       ├── negocios-barrio.jpg         # Finanzas sanas para negocios de barrio
+│   │       ├── ahorro-estafas.jpg          # Ahorro protegido y prevención de estafas
+│   │       └── trabajo-territorio.jpg      # Trabajo directo en territorio (juntas de vecinos)
 │   ├── app/
 │   │   ├── layout.js                       # Layout maestro, metadatos SEO, favicon y tipografía
 │   │   ├── globals.css                     # Sistema de diseño institucional (morado, amarillo, lavanda y crema)
