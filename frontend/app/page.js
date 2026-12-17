@@ -225,8 +225,6 @@ export default function Home() {
   const [sending, setSending] = useState(false);
   const [result, setResult] = useState("");
   const [error, setError] = useState("");
-  const [staticSummary, setStaticSummary] = useState("");
-  const [copied, setCopied] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
 
@@ -351,48 +349,20 @@ export default function Home() {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   }
 
-  async function copySummary() {
-    if (!staticSummary) return;
-    try {
-      await navigator.clipboard.writeText(staticSummary);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      setCopied(false);
-    }
-  }
-
   async function submit(e) {
     e.preventDefault();
     setSending(true);
     setError("");
     setResult("");
-    setStaticSummary("");
-    setCopied(false);
 
-    if (form.needs.length === 0) {
-      setError("Selecciona al menos un tema de interés para tu comunidad.");
+    if (!API) {
+      setError("Esta publicación es demostrativa");
       setSending(false);
       return;
     }
 
-    if (!API) {
-      const summary = [
-        `Solicitud de jornada CODIM`,
-        `Comuna: ${form.community}`,
-        `Sector/Barrio: ${form.sector}`,
-        `Organización: ${form.organization}`,
-        `Participantes estimados: ${form.participants}`,
-        `Temas de interés: ${form.needs.join(", ")}`,
-        form.other_needs ? `Notas: ${form.other_needs}` : null,
-        `Contacto: ${form.contact_name} (${form.contact_email})`,
-      ]
-        .filter(Boolean)
-        .join("\n");
-      setStaticSummary(summary);
-      setError(
-        "Esta publicación en GitHub Pages es demostrativa (sin servidor conectado). Preparamos el resumen de tu solicitud abajo para que puedas copiarlo o probar el envío conectando el backend FastAPI."
-      );
+    if (form.needs.length === 0) {
+      setError("Selecciona al menos un tema de interés para tu comunidad.");
       setSending(false);
       return;
     }
@@ -734,7 +704,10 @@ export default function Home() {
       </section>
 
       {/* Laboratorio Financiero Interactivo (3 herramientas en vivo: Presupuesto + Simulador CAE + Diagnóstico) */}
-      <section className="section section-paper" id="herramientas">
+      <section
+        className="section section-paper section-tools"
+        id="herramientas"
+      >
         <div className="container">
           <div className="section-head-editorial">
             <div>
@@ -1312,6 +1285,14 @@ export default function Home() {
               </div>
             </div>
           )}
+
+          <div className="tools-corner-art" aria-hidden="true">
+            <img
+              src={`${BASE_PATH}/images/wallet-tools.png`}
+              alt=""
+              loading="lazy"
+            />
+          </div>
         </div>
       </section>
 
@@ -1560,9 +1541,20 @@ export default function Home() {
                 pediremos RUT, claves ni montos de deudas personales.
               </p>
             </div>
+            <figure className="request-illustration">
+              <img
+                src={`${BASE_PATH}/images/piggy-request.png`}
+                alt="Alcancía y monedas representando el ahorro comunitario y finanzas ordenadas"
+                loading="lazy"
+              />
+            </figure>
           </div>
 
-          <form className="request-form" onSubmit={submit}>
+          <form
+            className="request-form"
+            onSubmit={submit}
+            noValidate={!API}
+          >
             <div className="form-progress-header">
               <div>
                 <span className="section-kicker">Solicitud de jornada</span>
@@ -1717,20 +1709,6 @@ export default function Home() {
             {error && (
               <div className="notice-box" role="alert">
                 <p>{error}</p>
-                {staticSummary && (
-                  <div className="summary-preview">
-                    <pre>{staticSummary}</pre>
-                    <button
-                      type="button"
-                      className="button outline-button tiny-btn"
-                      onClick={copySummary}
-                    >
-                      {copied
-                        ? "Resumen copiado"
-                        : "Copiar resumen de solicitud"}
-                    </button>
-                  </div>
-                )}
               </div>
             )}
 

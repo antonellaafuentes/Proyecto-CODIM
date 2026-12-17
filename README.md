@@ -36,7 +36,9 @@ Proyecto-CODIM/
 │   │       ├── parte-familias.jpg          # ¿Cómo puedes ser parte? — Familias
 │   │       ├── parte-voluntarios.jpg       # ¿Cómo puedes ser parte? — Voluntarios
 │   │       ├── parte-comunidades.jpg       # ¿Cómo puedes ser parte? — Comunidades
-│   │       └── parte-instituciones.jpg     # ¿Cómo puedes ser parte? — Instituciones
+│   │       ├── parte-instituciones.jpg     # ¿Cómo puedes ser parte? — Instituciones
+│   │       ├── wallet-tools.png            # Ilustración 3D en la sección de herramientas en línea
+│   │       └── piggy-request.png           # Ilustración 3D junto al formulario de solicitud de jornada
 │   ├── app/
 │   │   ├── layout.js                       # Layout maestro, tipografías (Newsreader + Public Sans), SEO y favicon
 │   │   ├── globals.css                     # Sistema de diseño editorial e institucional
@@ -75,7 +77,7 @@ Proyecto-CODIM/
 
 4. **Formulario de solicitud de jornada comunitaria:**
    - Incluye **barra de progreso en vivo**, selección de comuna, sector, organización convocante, rango de participantes, temas de interés y datos de contacto (sin pedir RUT ni información bancaria).
-   - En modo conectado envía la solicitud a FastAPI; en modo estático (GitHub Pages) genera un **resumen formateado y copiable** en un clic.
+   - En modo conectado envía la solicitud a FastAPI; en modo estático (GitHub Pages) informa *"Esta publicación es demostrativa"*.
 
 5. **API FastAPI + SQLite y Panel Administrativo (`/admin`):**
    - Persistencia en `backend/codim.db`, validación con Pydantic y CORS configurable.
@@ -156,7 +158,7 @@ El despliegue sigue la misma arquitectura de dos ramas (`main` + `gh-pages`) que
   👉 **[https://antonellaafuentes.github.io/Proyecto-CODIM/](https://antonellaafuentes.github.io/Proyecto-CODIM/)**
 
 ### Nota sobre demostración vs. producción
-GitHub Pages aloja únicamente archivos estáticos (no ejecuta FastAPI ni SQLite). En la versión publicada, el portal completo, el diccionario ciudadano, el laboratorio financiero (termómetro de presupuesto, simulador de CAE y chequeo rápido) y el explorador del programa funcionan al 100%, mientras que el formulario ofrece un resumen copiable y `/admin/` muestra el aviso de que el panel administrativo aún no está disponible.
+GitHub Pages aloja únicamente archivos estáticos (no ejecuta FastAPI ni SQLite). En la versión publicada, el portal completo, el diccionario ciudadano, el laboratorio financiero (termómetro de presupuesto, simulador de CAE y chequeo rápido) y el explorador del programa funcionan al 100%, mientras que el formulario informa *"Esta publicación es demostrativa"* y `/admin/` muestra el aviso de que el panel administrativo aún no está disponible.
 
 Antes de usar el backend con datos reales en producción:
 - Despliega `backend/` con HTTPS y configura `NEXT_PUBLIC_API_URL` y `ALLOWED_ORIGINS`.
