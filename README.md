@@ -29,7 +29,7 @@ Proyecto-CODIM/
 │   │   └── images/
 │   │       ├── codim-intro.png             # Emblema animado de entrada de CODIM
 │   │       ├── codim-logo.png              # Logotipo estático oficial CÓDIM con fondo transparente
-│   │       ├── hero-workshop.jpg           # Taller comunitario con adolescentes y adultos
+│   │       ├── hero-workshop.jpg           # Jornadas en terreno en sede vecinal
 │   │       ├── presupuesto-familiar.jpg    # Presupuesto familiar sin enredos
 │   │       ├── deudas-cae.jpg              # Entendiendo cuotas, CAE y sobreendeudamiento
 │   │       ├── trabajo-territorio.jpg      # Trabajo directo en territorio (juntas de vecinos)
@@ -38,16 +38,17 @@ Proyecto-CODIM/
 │   │       ├── parte-comunidades.jpg       # ¿Cómo puedes ser parte? — Comunidades
 │   │       └── parte-instituciones.jpg     # ¿Cómo puedes ser parte? — Instituciones
 │   ├── app/
-│   │   ├── layout.js                       # Layout maestro, metadatos SEO, favicon y tipografía
-│   │   ├── globals.css                     # Sistema de diseño institucional (morado, amarillo, lavanda y crema)
-│   │   ├── page.js                         # Portal público, talleres, calculadora y formulario
+│   │   ├── layout.js                       # Layout maestro, tipografías (Newsreader + Public Sans), SEO y favicon
+│   │   ├── globals.css                     # Sistema de diseño editorial e institucional
+│   │   ├── page.js                         # Portal público, talleres, diccionario, laboratorio financiero y formulario
 │   │   └── admin/
-│   │       └── page.js                     # Panel administrativo protegido por token
+│   │       └── page.js                     # Panel administrativo protegido por token (aviso centrado en modo estático)
 │   ├── next.config.mjs                     # Exportación estática (output: "export") y basePath para Pages
 │   ├── package.json                        # Scripts y dependencias de Node.js
 │   ├── package-lock.json                   # Lockfile para builds reproducibles en CI
 │   └── .env.example                        # Ejemplo de variable NEXT_PUBLIC_API_URL
 │
+├── vercel.json                             # Configuración multiservicio opcional para Vercel
 ├── .gitignore                              # Protección contra secretos, bases de datos y archivos temporales
 └── README.md                               # Documentación del proyecto
 ```
@@ -56,26 +57,29 @@ Proyecto-CODIM/
 
 ## 🚀 Funcionalidades Principales
 
-1. **Portal comunitario editorial (inspirado en UNICEF y Mi Barrio Financiero):**
-   - Barra institucional superior, navegación fija responsive con menú móvil y **hero fotográfico a pantalla completa**.
-   - **Franja de impacto por públicos:** familias y vecinos, presencia territorial, acompañamiento de 1 año y acceso 100% gratuito.
-   - Secciones completas de **Quiénes somos**, **Nuestro programa** (4 etapas con **1 año de acompañamiento**), **¿Cómo puedes ser parte?** (Familias, Voluntarios, Comunidades e Instituciones con fotografía) y acordeón de **Preguntas frecuentes**.
+1. **Portal comunitario editorial (inspirado en *The New York Times*, *Médicos Sin Fronteras*, *CORFO* y *Fundación Te Apoyamos*):**
+   - Barra institucional superior, **barra de progreso de lectura** al hacer scroll y cabecera fija responsive con logotipo animado (`codim-intro.png` → `codim-logo.png`, sin saltos de layout).
+   - **Portada editorial asimétrica** con fotografía de jornadas en terreno y **franja de compromisos clave** (2 columnas: *Seguimiento real · 1 año* y *Acceso universal · 100% gratis*).
+   - **Diccionario ciudadano sin letra chica:** selector interactivo con explicaciones y ejemplos cotidianos de 6 conceptos financieros clave (*CAE*, *Costo Total del Crédito*, *Pago Mínimo*, *Repactación*, *Carga Financiera* y *Fondo de Emergencia*).
+   - Secciones de **Quiénes somos**, **Nuestro programa** (explorador interactivo de 4 etapas con **1 año de acompañamiento**), **¿Cómo puedes ser parte?** (Familias, Voluntarios, Comunidades e Instituciones con fotografía) y acordeón de **Preguntas frecuentes**.
    - Diseño accesible con estados `:focus-visible` y soporte para `prefers-reduced-motion`.
 
 2. **Cursos y talleres gratuitos:**
    - Talleres presenciales gratuitos (*Presupuesto familiar sin enredos* y *Entendiendo cuotas, CAE y cómo salir del sobreendeudamiento*) con resultados de aprendizaje y botón *"Pedir este taller para mi comunidad"* que preselecciona el tema directamente en el formulario de solicitud.
 
-3. **Termómetro interactivo de presupuesto y carga financiera familiar:**
-   - Funciona **100% en el navegador** (incluso en GitHub Pages, sin enviar datos personales a ningún servidor).
-   - Incluye presets de ejemplo (`Hogar $700.000` y `Hogar $1.250.000`), calcula el porcentaje de ingreso destinado a cuotas con alertas visuales (*Saludable*, *Zona de atención*, *Alerta de sobreendeudamiento*), saldo mensual disponible y guía orientativa **50 / 30 / 20** en pesos chilenos (CLP).
+3. **Laboratorio Financiero Ciudadano (3 herramientas interactivas 100% en el navegador):**
+   - Funciona localmente sin enviar datos personales a ningún servidor (incluso en GitHub Pages).
+   - **Termómetro de presupuesto y carga financiera:** controles deslizantes, presets de ejemplo, gráfico de dona SVG en vivo, diagnóstico de carga financiera (*Saludable*, *Zona de atención*, *Alerta de sobreendeudamiento*), saldo mensual disponible y guía orientativa **50 / 30 / 20** en pesos chilenos (CLP).
+   - **Simulador de cuotas y CAE sin letra chica:** calcula cuota mensual estimada, costo total del crédito, intereses acumulados y CAE referencial al ajustar monto, plazo y tasa mensual.
+   - **Chequeo rápido de 5 preguntas:** autoevaluación interactiva de hábitos financieros con diagnóstico y recomendaciones prácticas.
 
 4. **Formulario de solicitud de jornada comunitaria:**
-   - Recoge comuna, sector, organización convocante, rango de participantes, temas de interés y datos de contacto (sin pedir RUT ni información bancaria).
+   - Incluye **barra de progreso en vivo**, selección de comuna, sector, organización convocante, rango de participantes, temas de interés y datos de contacto (sin pedir RUT ni información bancaria).
    - En modo conectado envía la solicitud a FastAPI; en modo estático (GitHub Pages) genera un **resumen formateado y copiable** en un clic.
 
 5. **API FastAPI + SQLite y Panel Administrativo (`/admin`):**
    - Persistencia en `backend/codim.db`, validación con Pydantic y CORS configurable.
-   - Panel interno protegido por token (`CODIM_ADMIN_TOKEN`) para listar solicitudes, filtrar por estado (`Nueva`, `En revisión`, `Contactada`, `Jornada coordinada`, `Cerrada`) y actualizar su avance.
+   - En modo conectado, el panel interno protegido por token (`CODIM_ADMIN_TOKEN`) permite listar solicitudes, filtrar por estado (`Nueva`, `En revisión`, `Contactada`, `Jornada coordinada`, `Cerrada`) y actualizar su avance; en el despliegue estático de GitHub Pages muestra el aviso centrado *"El panel administrativo aún no está disponible"*.
 
 ---
 
@@ -152,7 +156,7 @@ El despliegue sigue la misma arquitectura de dos ramas (`main` + `gh-pages`) que
   👉 **[https://antonellaafuentes.github.io/Proyecto-CODIM/](https://antonellaafuentes.github.io/Proyecto-CODIM/)**
 
 ### Nota sobre demostración vs. producción
-GitHub Pages aloja únicamente archivos estáticos (no ejecuta FastAPI ni SQLite). En la versión publicada, el portal completo, los filtros de cursos y la calculadora familiar funcionan al 100%, mientras que el formulario ofrece un resumen copiable y `/admin` informa que requiere el backend conectado.
+GitHub Pages aloja únicamente archivos estáticos (no ejecuta FastAPI ni SQLite). En la versión publicada, el portal completo, el diccionario ciudadano, el laboratorio financiero (termómetro de presupuesto, simulador de CAE y chequeo rápido) y el explorador del programa funcionan al 100%, mientras que el formulario ofrece un resumen copiable y `/admin/` muestra el aviso de que el panel administrativo aún no está disponible.
 
 Antes de usar el backend con datos reales en producción:
 - Despliega `backend/` con HTTPS y configura `NEXT_PUBLIC_API_URL` y `ALLOWED_ORIGINS`.

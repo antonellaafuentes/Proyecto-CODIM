@@ -611,7 +611,7 @@ export default function Home() {
                 />
               </div>
               <figcaption className="frontpage-caption">
-                <strong>Jornada en terreno</strong> — Adolescentes, adultos y
+                <strong>Jornadas en terreno</strong> — Adolescentes, adultos y
                 personas mayores revisan herramientas de presupuesto familiar en
                 una sede vecinal.
               </figcaption>
