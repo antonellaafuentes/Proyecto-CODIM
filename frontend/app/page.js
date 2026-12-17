@@ -25,12 +25,11 @@ const PARTICIPANT_OPTIONS = [
 const COURSES = [
   {
     id: "presupuesto",
-    audience: "Familias",
     tag: "Familias y hogares",
     title: "Presupuesto familiar sin enredos",
-    duration: "2 sesiones · Presencial gratuito",
+    modality: "Presencial gratuito",
     image: "/images/presupuesto-familiar.jpg",
-    imageAlt: "Familia joven con su bebé organizando el presupuesto del hogar en casa",
+    imageAlt: "Familias y vecinos compartiendo juntos en comunidad",
     topic: "Presupuesto familiar",
     summary:
       "Aprende a ordenar ingresos variables y gastos del mes con una plantilla simple que toda la familia puede usar desde el primer día.",
@@ -42,10 +41,9 @@ const COURSES = [
   },
   {
     id: "deudas",
-    audience: "Familias",
     tag: "Deudas y crédito",
     title: "Entendiendo cuotas, CAE y cómo salir del sobreendeudamiento",
-    duration: "2 sesiones · Presencial gratuito",
+    modality: "Presencial gratuito",
     image: "/images/deudas-cae.jpg",
     imageAlt: "Personas revisando cuotas, intereses y opciones de crédito en un computador",
     topic: "Manejo de deudas y créditos",
@@ -57,43 +55,7 @@ const COURSES = [
       "Reconocer señales de alerta en repactaciones",
     ],
   },
-  {
-    id: "emprendedores",
-    audience: "Emprendedores",
-    tag: "Emprendimiento barrial",
-    title: "Finanzas sanas para negocios de barrio",
-    duration: "3 sesiones · Presencial gratuito",
-    image: "/images/negocios-barrio.jpg",
-    imageAlt: "Dueña de almacén de barrio revisando indicadores financieros en su computador",
-    topic: "Planificación de gastos del hogar",
-    summary:
-      "Herramientas concretas para separar la caja del negocio de los gastos del hogar, fijar precios justos y proyectar compras.",
-    outcomes: [
-      "Separar el sueldo propio del capital de trabajo",
-      "Calcular costos reales y margen por producto",
-      "Planificar temporadas bajas sin recurrir a préstamos caros",
-    ],
-  },
-  {
-    id: "mayores",
-    audience: "Personas Mayores",
-    tag: "Personas mayores y jóvenes",
-    title: "Ahorro protegido y prevención de estafas financieras",
-    duration: "2 sesiones · Presencial gratuito",
-    image: "/images/ahorro-estafas.jpg",
-    imageAlt: "Pareja de personas mayores recibiendo orientación sobre ahorro con una alcancía",
-    topic: "Ahorro con ingresos limitados",
-    summary:
-      "Pensado para adultos mayores, jóvenes y dirigentes vecinales: cómo proteger pensiones, comparar comisiones y evitar fraudes digitales.",
-    outcomes: [
-      "Estrategias realistas de ahorro con ingresos acotados",
-      "Detectar llamadas, enlaces y créditos fraudulentos",
-      "Conocer redes públicas gratuitas de orientación en Chile",
-    ],
-  },
 ];
-
-const AUDIENCE_FILTERS = ["Todos", "Familias", "Emprendedores", "Personas Mayores"];
 
 const FAQS = [
   {
@@ -142,7 +104,6 @@ export default function Home() {
   const [staticSummary, setStaticSummary] = useState("");
   const [copied, setCopied] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeFilter, setActiveFilter] = useState("Todos");
   const [openFaq, setOpenFaq] = useState(0);
 
   // Calculadora interactiva de presupuesto y carga financiera (100% local en navegador)
@@ -172,11 +133,6 @@ export default function Home() {
     healthAdvice =
       "Tus cuotas ocupan una parte importante del mes. Evita sumar nuevas compras en cuotas y destina cualquier ingreso extra a bajar la deuda más cara.";
   }
-
-  const visibleCourses =
-    activeFilter === "Todos"
-      ? COURSES
-      : COURSES.filter((course) => course.audience === activeFilter);
 
   const update = (key, value) => setForm((old) => ({ ...old, [key]: value }));
   const toggle = (topic) =>
@@ -411,45 +367,20 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Catálogo de Cursos y Talleres Gratuitos estilo Mi Barrio Financiero */}
+      {/* Catálogo de Cursos y Talleres Gratuitos */}
       <section className="section" id="cursos">
         <div className="container">
-          <div className="section-head-split">
-            <div>
-              <span className="eyebrow purple">CURSOS Y TALLERES GRATUITOS</span>
-              <h2>Educación financiera para cada etapa de la vida</h2>
-              <p className="muted">
-                Contenidos prácticos, presenciales y adaptados a la realidad de
-                tu comunidad. Elige un público para explorar los talleres
-                disponibles.
-              </p>
-            </div>
-            <div
-              className="filter-pills"
-              role="tablist"
-              aria-label="Filtrar talleres por público"
-            >
-              {AUDIENCE_FILTERS.map((filter) => (
-                <button
-                  key={filter}
-                  type="button"
-                  role="tab"
-                  aria-selected={activeFilter === filter}
-                  className={
-                    activeFilter === filter
-                      ? "filter-pill is-active"
-                      : "filter-pill"
-                  }
-                  onClick={() => setActiveFilter(filter)}
-                >
-                  {filter}
-                </button>
-              ))}
-            </div>
+          <div className="section-head">
+            <span className="eyebrow purple">CURSOS Y TALLERES GRATUITOS</span>
+            <h2>Educación financiera para cada etapa de la vida</h2>
+            <p className="muted">
+              Contenidos prácticos, presenciales y adaptados a la realidad de tu
+              comunidad.
+            </p>
           </div>
 
           <div className="courses-grid">
-            {visibleCourses.map((course) => (
+            {COURSES.map((course) => (
               <article className="course-card" key={course.id}>
                 <div className="course-media">
                   <img
@@ -460,7 +391,7 @@ export default function Home() {
                   <span className="course-tag">{course.tag}</span>
                 </div>
                 <div className="course-body">
-                  <span className="course-meta">{course.duration}</span>
+                  <span className="course-meta">{course.modality}</span>
                   <h3>{course.title}</h3>
                   <p className="muted">{course.summary}</p>
                   <ul className="course-outcomes">
@@ -733,12 +664,12 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Súmate a CODIM — 4 caminos de participación */}
+      {/* ¿Cómo puedes ser parte? — 4 caminos de participación con fotografía */}
       <section className="section" id="comunidades">
         <div className="container">
           <div className="section-head">
             <span className="eyebrow purple">SÚMATE A CODIM</span>
-            <h2>¿Cómo puedes participar en nuestra red?</h2>
+            <h2>¿Cómo puedes ser parte?</h2>
             <p className="muted">
               Familias, voluntarios, comunidades e instituciones hacen posible
               llevar educación financiera gratuita a más rincones de Chile.
@@ -747,42 +678,61 @@ export default function Home() {
 
           <div className="cards-grid">
             <article className="card card-yellow">
-              <span className="card-kicker">Participación directa</span>
-              <h3>Familias</h3>
-              <p>
-                Asiste a jornadas gratuitas y prácticas para ordenar ingresos y
-                gastos, entender tasas y cuotas, y definir metas de ahorro.
-              </p>
+              <div className="card-media">
+                <img
+                  src={`${BASE_PATH}/images/parte-familias.jpg`}
+                  alt="Familia sonriendo junta al aire libre"
+                  loading="lazy"
+                />
+              </div>
+              <div className="card-content">
+                <h3>Familias</h3>
+                <p>Participa gratuitamente</p>
+              </div>
             </article>
 
             <article className="card card-lavender">
-              <span className="card-kicker">Red formativa</span>
-              <h3>Voluntarios</h3>
-              <p>
-                Comparte tus conocimientos en lenguaje simple y acompaña a
-                comunidades durante el proceso de aprendizaje anual.
-              </p>
+              <div className="card-media">
+                <img
+                  src={`${BASE_PATH}/images/parte-voluntarios.jpg`}
+                  alt="Voluntarios y facilitadores compartiendo conocimientos en una sala de taller"
+                  loading="lazy"
+                />
+              </div>
+              <div className="card-content">
+                <h3>Voluntarios</h3>
+                <p>Comparte tus conocimientos</p>
+              </div>
             </article>
 
             <article className="card card-peach">
-              <span className="card-kicker">En tu barrio</span>
-              <h3>Comunidades</h3>
-              <p>
-                Postula tu junta de vecinos, centro comunitario o agrupación
-                para organizar una jornada gratuita a medida.
-              </p>
-              <a className="card-link" href="#solicitar">
-                Solicitar jornada <span>↗</span>
-              </a>
+              <div className="card-media">
+                <img
+                  src={`${BASE_PATH}/images/parte-comunidades.jpg`}
+                  alt="Vecinos reunidos en una sede comunitaria compartiendo una jornada"
+                  loading="lazy"
+                />
+              </div>
+              <div className="card-content">
+                <h3>Comunidades</h3>
+                <a className="card-link" href="#solicitar">
+                  Solicita una jornada <span>↗</span>
+                </a>
+              </div>
             </article>
 
             <article className="card card-white">
-              <span className="card-kicker">Alianzas territoriales</span>
-              <h3>Instituciones</h3>
-              <p>
-                Colabora facilitando espacios, difusión o recursos para ampliar
-                el alcance territorial de nuestras jornadas gratuitas.
-              </p>
+              <div className="card-media">
+                <img
+                  src={`${BASE_PATH}/images/parte-instituciones.jpg`}
+                  alt="Edificios institucionales y organizaciones aliadas"
+                  loading="lazy"
+                />
+              </div>
+              <div className="card-content">
+                <h3>Instituciones</h3>
+                <p>Colabora con nosotros</p>
+              </div>
             </article>
           </div>
         </div>

@@ -32,13 +32,15 @@ Proyecto-CODIM/
 │   │       ├── hero-workshop.jpg           # Taller comunitario con adolescentes y adultos
 │   │       ├── presupuesto-familiar.jpg    # Presupuesto familiar sin enredos
 │   │       ├── deudas-cae.jpg              # Entendiendo cuotas, CAE y sobreendeudamiento
-│   │       ├── negocios-barrio.jpg         # Finanzas sanas para negocios de barrio
-│   │       ├── ahorro-estafas.jpg          # Ahorro protegido y prevención de estafas
-│   │       └── trabajo-territorio.jpg      # Trabajo directo en territorio (juntas de vecinos)
+│   │       ├── trabajo-territorio.jpg      # Trabajo directo en territorio (juntas de vecinos)
+│   │       ├── parte-familias.jpg          # ¿Cómo puedes ser parte? — Familias
+│   │       ├── parte-voluntarios.jpg       # ¿Cómo puedes ser parte? — Voluntarios
+│   │       ├── parte-comunidades.jpg       # ¿Cómo puedes ser parte? — Comunidades
+│   │       └── parte-instituciones.jpg     # ¿Cómo puedes ser parte? — Instituciones
 │   ├── app/
 │   │   ├── layout.js                       # Layout maestro, metadatos SEO, favicon y tipografía
 │   │   ├── globals.css                     # Sistema de diseño institucional (morado, amarillo, lavanda y crema)
-│   │   ├── page.js                         # Portal público, catálogo de cursos, calculadora y formulario
+│   │   ├── page.js                         # Portal público, talleres, calculadora y formulario
 │   │   └── admin/
 │   │       └── page.js                     # Panel administrativo protegido por token
 │   ├── next.config.mjs                     # Exportación estática (output: "export") y basePath para Pages
@@ -57,12 +59,11 @@ Proyecto-CODIM/
 1. **Portal comunitario editorial (inspirado en UNICEF y Mi Barrio Financiero):**
    - Barra institucional superior, navegación fija responsive con menú móvil y **hero fotográfico a pantalla completa**.
    - **Franja de impacto por públicos:** familias y vecinos, presencia territorial, acompañamiento de 1 año y acceso 100% gratuito.
-   - Secciones completas de **Quiénes somos**, **Nuestro programa** (4 etapas con **1 año de acompañamiento**), **Súmate a CODIM** (Familias, Voluntarios, Comunidades e Instituciones) y acordeón de **Preguntas frecuentes**.
+   - Secciones completas de **Quiénes somos**, **Nuestro programa** (4 etapas con **1 año de acompañamiento**), **¿Cómo puedes ser parte?** (Familias, Voluntarios, Comunidades e Instituciones con fotografía) y acordeón de **Preguntas frecuentes**.
    - Diseño accesible con estados `:focus-visible` y soporte para `prefers-reduced-motion`.
 
-2. **Catálogo filtrable de cursos y talleres gratuitos:**
-   - Filtros interactivos por público (*Todos*, *Familias*, *Emprendedores*, *Personas Mayores*).
-   - Cuatro talleres con resultados de aprendizaje y botón *"Pedir este taller para mi comunidad"* que preselecciona el tema directamente en el formulario de solicitud.
+2. **Cursos y talleres gratuitos:**
+   - Talleres presenciales gratuitos (*Presupuesto familiar sin enredos* y *Entendiendo cuotas, CAE y cómo salir del sobreendeudamiento*) con resultados de aprendizaje y botón *"Pedir este taller para mi comunidad"* que preselecciona el tema directamente en el formulario de solicitud.
 
 3. **Termómetro interactivo de presupuesto y carga financiera familiar:**
    - Funciona **100% en el navegador** (incluso en GitHub Pages, sin enviar datos personales a ningún servidor).
