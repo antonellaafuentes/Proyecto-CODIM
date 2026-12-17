@@ -621,16 +621,6 @@ export default function Home() {
           {/* Franja de impacto editorial (CORFO + MSF tabular ledger) */}
           <div className="impact-ledger" aria-label="Alcance e impacto de CODIM">
             <div className="impact-cell">
-              <span className="impact-label">Familias y vecinos</span>
-              <strong>+2.400</strong>
-              <p>Personas orientadas en jornadas gratuitas y abiertas</p>
-            </div>
-            <div className="impact-cell">
-              <span className="impact-label">Presencia territorial</span>
-              <strong>38</strong>
-              <p>Barrios, juntas de vecinos y centros comunitarios</p>
-            </div>
-            <div className="impact-cell">
               <span className="impact-label">Seguimiento real</span>
               <strong>1 año</strong>
               <p>De acompañamiento continuo tras cada taller inicial</p>
@@ -1370,12 +1360,6 @@ export default function Home() {
                 <span>Explicamos tasas, cuotas y derechos en simple.</span>
               </div>
             </div>
-
-            <blockquote className="editorial-quote">
-              “Por primera vez entendimos cuánto estábamos pagando en intereses
-              y logramos ordenar las cuentas de la casa entre todos.”
-              <cite>— Dirigenta vecinal participante en jornada CODIM</cite>
-            </blockquote>
           </div>
         </div>
       </section>
